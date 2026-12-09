@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   EMEEM. — EL MEDIO ES EL MENSAJE
+   Monograph Swiss Editorial System — Radical Monochrome, Zero Radius
+   ========================================================================== */
+
+:root {
+  /* Radical Monochrome Palette */
+  --paper: #F5F5F3;
+  --ink: #050505;
+  --light: #FFFFFF;
+  --graphite: #5A5A57;
+  --ash: #8E8E8A;
+  --rule-light: #D8D8D4;
+  --rule-dark: #242424;
+
+  /* Typography */
+  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Swiss Grid Metrics */
+  --bar-h: 48px;
+  --max-w: 1440px;
+  --gutter: clamp(1.25rem, 3vw, 2.75rem);
+  --col-gap: clamp(1rem, 1.8vw, 1.75rem);
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Photolith Polarity Inversion ([ INVERTIR ] / Key "I") */
+html.is-inverted {
+  --paper: #050505;
+  --ink: #F5F5F3;
+  --light: #050505;
+  --graphite: #8E8E8A;
+  --ash: #5A5A57;
+  --rule-light: #242424;
+  --rule-dark: #D8D8D4;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h);
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 180ms var(--ease-snap), color 180ms var(--ease-snap);
+}
+
+::selection {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.spread--ink ::selection {
+  background-color: var(--light);
+  color: var(--ink);
+}
+
+h1, h2, h3, p, figure, ol, ul {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Crisp Editorial Focus Ring */
+:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--ink);
+  color: var(--light);
+  transform: translateY(-120%);
+  transition: transform 140ms var(--ease-snap);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 1px solid var(--light);
+  outline-offset: -3px;
+}
+
+/* ==========================================================================
+   Typography & Shared Structural Primitives
+   ========================================================================== */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+.spread-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.6vw, 5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.folio {
+  color: var(--graphite);
+}
+
+.spread--ink .folio {
+  color: var(--ash);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
+.spread {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  transition: background-color 180ms var(--ease-snap), color 180ms var(--ease-snap);
+}
+
+.spread--paper {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.spread--ink {
+  background-color: var(--ink);
+  color: var(--light);
+}
+
+/* Optical Plates & Photolith Blend Calibration */
+.plate-img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* hero-contact.jpg: corner ~(245,244,240) calibrated to pure #FFF -> seamless multiply */
+.plate-img--light-ground {
+  filter: brightness(1.06) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+html.is-inverted .plate-img--light-ground {
+  filter: brightness(1.06) contrast(1.08) invert(1);
+  mix-blend-mode: screen;
+}
+
+/* signal-optics.jpg: corner ~(2,4,3) calibrated to pure #000 -> seamless screen */
+.plate-img--dark-ground {
+  filter: contrast(1.05) brightness(0.98);
+  mix-blend-mode: screen;
+}
+
+html.is-inverted .plate-img--dark-ground {
+  filter: contrast(1.05) brightness(0.98) invert(1);
+  mix-blend-mode: multiply;
+}
+
+.plate-caption {
+  margin-top: 0.75rem;
+  color: var(--graphite);
+  font-size: 0.6875rem;
+}
+
+.plate-caption--dark {
+  color: var(--ash);
+}
+
+/* ==========================================================================
+   Fixed Editorial Bar (48px)
+   ========================================================================== */
+
+.editorial-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--bar-h);
+  border-bottom: 1px solid var(--rule-light);
+  background-color: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 160ms var(--ease-snap),
+    color 160ms var(--ease-snap),
+    border-color 160ms var(--ease-snap);
+}
+
+.editorial-bar[data-header-theme="dark"] {
+  background-color: var(--ink);
+  color: var(--light);
+  border-bottom-color: var(--rule-dark);
+}
+
+.editorial-bar__inner {
+  height: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.editorial-bar__brand {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  justify-self: start;
+}
+
+.editorial-bar__folio {
+  display: none;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+.editorial-bar[data-header-theme="dark"] .editorial-bar__folio {
+  color: var(--ash);
+}
+
+.editorial-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  justify-self: end;
+}
+
+.editorial-bar__invert,
+.editorial-bar__cta {
+  position: relative;
+  padding-block: 0.35rem;
+  transition: opacity 140ms var(--ease-snap);
+}
+
+.editorial-bar__invert:hover,
+.editorial-bar__cta:hover {
+  opacity: 0.58;
+}
+
+.editorial-bar__cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-editorial);
+}
+
+.editorial-bar__cta:hover::after,
+.editorial-bar__cta:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   PLIEGO 01 — PORTADA
+   ========================================================================== */
+
+.spread--hero {
+  min-height: 100svh;
+  padding-top: var(--bar-h);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.25rem, 3svh, 2.25rem) clamp(1.5rem, 3.5svh, 2.5rem);
+  gap: clamp(1.5rem, 4svh, 2.75rem);
+}
+
+.hero-masthead {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.25rem, 13.5vw, 12.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin-left: -0.045em;
+}
+
+.hero-lower {
+  row-gap: 2.25rem;
+  align-items: end;
+}
+
+.hero-copy {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.5svh, 2rem);
+}
+
+.hero-thesis-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.hero-kicker {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Quentin Fiore Mirrored Typography Gesture */
+.fiore-mirror {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--rule-light);
+  color: var(--graphite);
+  text-align: left;
+  transition: color 240ms var(--ease-editorial), border-color 240ms var(--ease-editorial);
+}
+
+.fiore-mirror__text {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: scaleX(-1);
+  transform-origin: center center;
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.fiore-mirror__cue {
+  font-size: 0.6875rem;
+  opacity: 0.55;
+  transition: opacity 240ms var(--ease-editorial);
+}
+
+.fiore-mirror:hover,
+.fiore-mirror:focus-visible,
+.fiore-mirror.is-revealed {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.fiore-mirror:hover .fiore-mirror__text,
+.fiore-mirror:focus-visible .fiore-mirror__text,
+.fiore-mirror.is-revealed .fiore-mirror__text {
+  transform: scaleX(1);
+}
+
+.fiore-mirror:hover .fiore-mirror__cue,
+.fiore-mirror:focus-visible .fiore-mirror__cue,
+.fiore-mirror.is-revealed .fiore-mirror__cue {
+  opacity: 1;
+}
+
+.hero-lead {
+  color: var(--graphite);
+  max-width: 38ch;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule-light);
+  color: var(--graphite);
+}
+
+.hero-scroll {
+  color: var(--ink);
+  transition: opacity 160ms var(--ease-snap);
+}
+
+.hero-scroll:hover {
+  opacity: 0.55;
+}
+
+.hero-plate {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hero-plate__frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.hero-plate__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 86%;
+}
+
+/* ==========================================================================
+   PLIEGO 02 — TESIS
+   ========================================================================== */
+
+.spread--tesis {
+  padding-block: clamp(5.5rem, 13vh, 11.5rem);
+}
+
+.tesis-head {
+  margin-top: clamp(2.5rem, 6vh, 4.75rem);
+}
+
+.tesis-title {
+  grid-column: 1 / -1;
+}
+
+.tesis-accent {
+  display: inline-block;
+  color: var(--light);
+  padding-bottom: 0.06em;
+  border-bottom: 1px solid var(--rule-dark);
+  transition: border-color 280ms var(--ease-editorial);
+}
+
+.tesis-accent:hover {
+  border-bottom-color: var(--light);
+}
+
+.tesis-body {
+  margin-top: clamp(4rem, 11vh, 9.5rem);
+  row-gap: 3rem;
+  align-items: end;
+}
+
+.tesis-statement {
+  grid-column: 1 / -1;
+  order: 1;
+}
+
+.tesis-statement .body-copy {
+  color: var(--light);
+  max-width: 44ch;
+}
+
+.tesis-margin-note {
+  grid-column: 1 / -1;
+  order: 2;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.margin-note {
+  color: var(--ash);
+  max-width: 34ch;
+}
+
+/* ==========================================================================
+   PLIEGO 03 — DISCIPLINAS
+   ========================================================================== */
+
+.spread--disciplinas {
+  padding-block: clamp(5rem, 11vh, 9.5rem);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.section-header__right {
+  color: var(--graphite);
+}
+
+.disciplines-list {
+  width: 100%;
+}
+
+.discipline-row {
+  border-bottom: 1px solid var(--rule-light);
+  background-color: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 120ms var(--ease-snap),
+    color 120ms var(--ease-snap),
+    border-color 120ms var(--ease-snap);
+}
+
+.discipline-row:hover,
+.discipline-row:focus-within {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--rule-dark);
+}
+
+.discipline-row:focus-visible {
+  outline: 1px solid var(--paper);
+  outline-offset: -4px;
+}
+
+.discipline-row__grid {
+  padding-block: clamp(2rem, 4.4vh, 3.6rem);
+  row-gap: 1rem;
+  align-items: baseline;
+}
+
+.discipline-row__index {
+  grid-column: 1 / -1;
+  color: var(--graphite);
+  transition: color 120ms var(--ease-snap);
+}
+
+.discipline-row__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.9vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.discipline-row__desc {
+  grid-column: 1 / -1;
+  color: var(--graphite);
+  max-width: 44ch;
+  transition: color 120ms var(--ease-snap);
+}
+
+.discipline-row:hover .discipline-row__index,
+.discipline-row:focus-within .discipline-row__index,
+.discipline-row:hover .discipline-row__desc,
+.discipline-row:focus-within .discipline-row__desc {
+  color: var(--ash);
+}
+
+/* ==========================================================================
+   PLIEGO 04 — SEÑAL
+   ========================================================================== */
+
+.spread--senal {
+  border-top: 1px solid var(--rule-light);
+}
+
+.senal-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.senal-plate {
+  isolation: isolate;
+  background-color: var(--ink);
+  color: var(--light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vw, 3.25rem) var(--gutter) clamp(1.5rem, 3vw, 2.25rem);
+  transition: background-color 180ms var(--ease-snap), color 180ms var(--ease-snap);
+}
+
+.senal-plate__frame {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, 55svh, 520px);
+}
+
+.senal-plate__frame img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  object-fit: contain;
+}
+
+.senal-content {
+  padding: clamp(4rem, 9vh, 7.5rem) var(--gutter);
+  display: flex;
+  align-items: center;
+}
+
+.senal-content__inner {
+  width: 100%;
+  max-width: 580px;
+}
+
+.senal-title {
+  margin-top: clamp(1.75rem, 4vh, 3rem);
+}
+
+.principles-list {
+  margin-top: clamp(3rem, 7vh, 5rem);
+  border-top: 1px solid var(--rule-light);
+}
+
+.principle-item {
+  padding-block: clamp(1.5rem, 3.2vh, 2.35rem);
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.principle-item__label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.principle-item .body-copy {
+  color: var(--graphite);
+}
+
+/* ==========================================================================
+   PLIEGO 05 — TRANSMISIÓN
+   ========================================================================== */
+
+.spread--transmision {
+  padding-top: clamp(5.5rem, 12vh, 10rem);
+  padding-bottom: clamp(2.5rem, 5vh, 3.5rem);
+}
+
+.transmision-head {
+  margin-top: clamp(2.25rem, 5vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.75rem, 4vh, 3rem);
+}
+
+.direct-mail {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--light);
+  padding-bottom: 0.14em;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.direct-mail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.direct-mail:hover::after,
+.direct-mail:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.transmision-body {
+  margin-top: clamp(4rem, 9vh, 7rem);
+  row-gap: 3.5rem;
+  align-items: start;
+}
+
+.transmision-note {
+  grid-column: 1 / -1;
+}
+
+.transmision-note .body-copy {
+  color: var(--ash);
+  max-width: 38ch;
+}
+
+.transmision-form-wrap {
+  grid-column: 1 / -1;
+}
+
+.signal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.form-label {
+  color: var(--ash);
+}
+
+.form-input {
+  width: 100%;
+  padding-block: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--rule-dark);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--light);
+  transition: border-color 180ms var(--ease-snap);
+}
+
+.form-input:hover {
+  border-bottom-color: var(--ash);
+}
+
+.form-input:focus {
+  outline: none;
+  border-bottom-color: var(--light);
+}
+
+.form-input[aria-invalid="true"] {
+  border-bottom-color: var(--light);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.form-actions {
+  padding-top: 0.5rem;
+}
+
+.signal-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.9rem 1.85rem;
+  border: 1px solid var(--light);
+  color: var(--light);
+  background-color: transparent;
+  transition:
+    background-color 140ms var(--ease-snap),
+    color 140ms var(--ease-snap);
+}
+
+.signal-submit:hover,
+.signal-submit:focus-visible {
+  background-color: var(--light);
+  color: var(--ink);
+}
+
+.form-status {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+.form-status__msg {
+  color: var(--light);
+}
+
+.form-status__mailto {
+  color: var(--ash);
+  border-bottom: 1px solid var(--rule-dark);
+  padding-bottom: 0.2rem;
+  transition: color 140ms var(--ease-snap), border-color 140ms var(--ease-snap);
+}
+
+.form-status__mailto:hover,
+.form-status__mailto:focus-visible {
+  color: var(--light);
+  border-bottom-color: var(--light);
+}
+
+/* Colophon */
+.colophon {
+  margin-top: clamp(5rem, 11vh, 8.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--ash);
+}
+
+/* ==========================================================================
+   Differential Optical Lens Cursor (Desktop Fine Pointer Only)
+   ========================================================================== */
+
+.optical-lens {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .optical-lens.is-active {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, width, height, opacity;
+    transition:
+      width 220ms var(--ease-editorial),
+      height 220ms var(--ease-editorial),
+      opacity 180ms var(--ease-snap);
+  }
+
+  .optical-lens.is-active.is-visible {
+    opacity: 1;
+  }
+
+  .optical-lens.is-active.is-expanded {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Restrained Editorial Scroll Reveal (Progressive Enhancement)
+   ========================================================================== */
+
+html.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 560ms var(--ease-editorial),
+    transform 560ms var(--ease-editorial);
+}
+
+html.js-ready [data-reveal].is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints — Swiss 12-Column Grid (Desktop)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .editorial-bar__inner {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .editorial-bar__folio {
+    display: block;
+    justify-self: center;
+  }
+
+  .section-header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .colophon {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Pliego 01 — Full first-viewport desktop composition */
+  .hero-layout {
+    gap: 0;
+  }
+
+  .hero-lower {
+    margin-top: clamp(-3.5rem, -5.5svh, -0.5rem);
+    row-gap: 0;
+    align-items: end;
+  }
+
+  .hero-copy {
+    grid-column: 1 / 6;
+    padding-top: clamp(4.25rem, 8svh, 6.25rem);
+  }
+
+  .hero-plate {
+    grid-column: 7 / 13;
+  }
+
+  .hero-plate__frame {
+    width: 100%;
+    aspect-ratio: auto;
+    height: clamp(300px, 62svh, 620px);
+    overflow: visible;
+  }
+
+  .hero-plate__frame img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+
+  /* Pliego 02 — Extreme asymmetric negative space (cols 1–6 pure black void) */
+  .tesis-title {
+    grid-column: 1 / 12;
+  }
+
+  .tesis-body {
+    row-gap: clamp(3.5rem, 8vh, 6rem);
+  }
+
+  .tesis-statement {
+    grid-column: 7 / 12;
+    grid-row: 1;
+    order: 1;
+  }
+
+  .tesis-margin-note {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    order: 2;
+    border-top: 0;
+    padding-top: 0;
+    align-self: end;
+  }
+
+  /* Pliego 03 — Full-width photolith rows on 12-col Swiss grid */
+  .discipline-row__grid {
+    row-gap: 0;
+    align-items: baseline;
+  }
+
+  .discipline-row__index {
+    grid-column: 1 / 2;
+  }
+
+  .discipline-row__title {
+    grid-column: 2 / 7;
+  }
+
+  .discipline-row__desc {
+    grid-column: 8 / 13;
+  }
+
+  /* Pliego 05 — Transmisión 2-col lower split */
+  .transmision-note {
+    grid-column: 1 / 6;
+  }
+
+  .transmision-form-wrap {
+    grid-column: 7 / 13;
+  }
+}
+
+@media (min-width: 960px) {
+  /* Pliego 04 — True Left-Bleed Dark Plate aligned to 1440px Swiss 12-col Grid */
+  .senal-split {
+    --grid-span: calc(min(100%, var(--max-w)) - 2 * var(--gutter));
+    grid-template-columns:
+      minmax(var(--gutter), 1fr)
+      calc(var(--grid-span) * 5 / 12)
+      calc(var(--grid-span) * 7 / 12)
+      minmax(var(--gutter), 1fr);
+  }
+
+  .senal-plate {
+    grid-column: 1 / 3;
+    padding: clamp(3rem, 6vh, 5rem) clamp(2rem, 3.5vw, 3.5rem) clamp(2rem, 4vh, 3rem) var(--gutter);
+    min-height: clamp(640px, 92svh, 960px);
+  }
+
+  .senal-plate__frame {
+    min-height: 0;
+  }
+
+  .senal-plate__frame img {
+    max-height: 76svh;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .senal-content {
+    grid-column: 3 / 4;
+    padding:
+      clamp(5rem, 11vh, 9rem)
+      0
+      clamp(5rem, 11vh, 9rem)
+      calc(100% / 7);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Respect
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  html.js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .optical-lens {
+    display: none !important;
+  }
+}

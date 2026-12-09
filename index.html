@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emeem. — El medio es el mensaje</title>
+  <meta name="description" content="Emeem. Estudio de arquitectura web y sistemas digitales. Diseñamos superficies que alteran cómo se percibe una marca.">
+  <meta name="theme-color" content="#F5F5F3">
+  <meta property="og:title" content="Emeem. — El medio es el mensaje">
+  <meta property="og:description" content="Estudio de arquitectura web y sistemas digitales. Menos ruido. Más voltaje.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link mono" href="#contenido">SALTAR AL CONTENIDO</a>
+
+  <header class="editorial-bar" data-header-theme="light" role="banner">
+    <div class="editorial-bar__inner">
+      <a class="editorial-bar__brand" href="#portada" aria-label="Emeem. — Volver a la portada">EMEEM.</a>
+
+      <p class="editorial-bar__folio mono" id="live-folio">PÁG. 01 / 05 — PORTADA</p>
+
+      <nav class="editorial-bar__actions" aria-label="Controles de lectura y contacto">
+        <button
+          type="button"
+          class="editorial-bar__invert mono"
+          id="invert-toggle"
+          aria-pressed="false"
+          title="Alternar polaridad fotolito (tecla I)"
+        >[ INVERTIR ]</button>
+        <a class="editorial-bar__cta mono" href="#transmision">TRANSMISIÓN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- PLIEGO 01 — PORTADA -->
+    <section
+      class="spread spread--paper spread--hero"
+      id="portada"
+      data-spread="01"
+      data-title="PORTADA"
+      data-theme="light"
+      aria-labelledby="hero-title"
+    >
+      <div class="container hero-layout">
+        <div class="hero-masthead">
+          <h1 class="hero-title" id="hero-title">Emeem.</h1>
+        </div>
+
+        <div class="grid hero-lower">
+          <div class="hero-copy">
+            <div class="hero-thesis-lockup">
+              <p class="mono hero-kicker">EL MEDIO ES EL MENSAJE</p>
+              <button
+                type="button"
+                class="fiore-mirror"
+                id="fiore-mirror"
+                aria-pressed="false"
+                aria-label="Y también el masaje. Activar para invertir la lectura espejada."
+              >
+                <span class="fiore-mirror__text">Y TAMBIÉN EL MASAJE.</span>
+                <span class="fiore-mirror__cue mono" aria-hidden="true">↔</span>
+              </button>
+            </div>
+
+            <p class="body-copy hero-lead">
+              Estudio de arquitectura web y sistemas digitales. Diseñamos superficies que alteran cómo se percibe una marca.
+            </p>
+
+            <div class="hero-meta mono">
+              <a class="hero-scroll" href="#tesis">DESPLAZAR ↓</a>
+              <span class="hero-index" aria-hidden="true">01—05</span>
+            </div>
+          </div>
+
+          <figure class="hero-plate plate-figure">
+            <div class="hero-plate__frame">
+              <img
+                src="assets/hero-contact.jpg"
+                alt="Mano en blanco y negro de alto contraste tocando una superficie invisible que refracta líneas de luz"
+                width="864"
+                height="1152"
+                fetchpriority="high"
+                decoding="async"
+                class="plate-img plate-img--light-ground"
+              >
+            </div>
+            <figcaption class="plate-caption mono">FIG. 01 — CONTACTO</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLIEGO 02 — TESIS -->
+    <section
+      class="spread spread--ink spread--tesis"
+      id="tesis"
+      data-spread="02"
+      data-title="TESIS"
+      data-theme="dark"
+      aria-labelledby="tesis-title"
+    >
+      <div class="container">
+        <p class="folio mono" data-reveal>02 — TESIS</p>
+
+        <div class="grid tesis-head">
+          <h2 class="spread-title tesis-title" id="tesis-title" data-reveal>
+            La pantalla no envuelve tu mensaje.<br>
+            <span class="tesis-accent">Lo reconfigura.</span>
+          </h2>
+        </div>
+
+        <div class="grid tesis-body">
+          <div class="tesis-margin-note" data-reveal>
+            <p class="mono margin-note">
+              NOTA AL MARGEN: EL DISEÑO NO ES DECORACIÓN. ES PERCEPCIÓN APLICADA.
+            </p>
+          </div>
+
+          <div class="tesis-statement" data-reveal>
+            <p class="body-copy">
+              Nadie lee un sitio web en el vacío. El ritmo, el silencio, la velocidad y la precisión de la interfaz moldean lo que el espectador siente antes de procesar una sola palabra. En Emeem. construimos medios digitales que imponen presencia desde el primer milisegundo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLIEGO 03 — DISCIPLINAS -->
+    <section
+      class="spread spread--paper spread--disciplinas"
+      id="disciplinas"
+      data-spread="03"
+      data-title="DISCIPLINAS"
+      data-theme="light"
+      aria-labelledby="disciplinas-heading"
+    >
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="folio mono" id="disciplinas-heading">03 — DISCIPLINAS</h2>
+          <p class="mono section-header__right">CUATRO FORMAS DE INTERVENIR EL MEDIO</p>
+        </div>
+      </div>
+
+      <div class="disciplines-list" role="list">
+        <article class="discipline-row" role="listitem" tabindex="0" data-reveal>
+          <div class="container">
+            <div class="grid discipline-row__grid">
+              <span class="discipline-row__index mono" aria-hidden="true">01</span>
+              <h3 class="discipline-row__title">Sitios Web de Autor</h3>
+              <p class="discipline-row__desc body-copy">
+                Arquitectura web minimalista, veloz y memorable. Construidos para imponerse, no para parecer plantillas.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="discipline-row" role="listitem" tabindex="0" data-reveal>
+          <div class="container">
+            <div class="grid discipline-row__grid">
+              <span class="discipline-row__index mono" aria-hidden="true">02</span>
+              <h3 class="discipline-row__title">Identidad y Sistemas Digitales</h3>
+              <p class="discipline-row__desc body-copy">
+                Lenguajes visuales, tipografía y sistemas de componentes pensados para operar en pantalla con rigor editorial.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="discipline-row" role="listitem" tabindex="0" data-reveal>
+          <div class="container">
+            <div class="grid discipline-row__grid">
+              <span class="discipline-row__index mono" aria-hidden="true">03</span>
+              <h3 class="discipline-row__title">Experiencias Interactivas</h3>
+              <p class="discipline-row__desc body-copy">
+                Movimiento contenido, narrativa espacial y micro-interacciones táctiles que convierten la navegación en experiencia física.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="discipline-row" role="listitem" tabindex="0" data-reveal>
+          <div class="container">
+            <div class="grid discipline-row__grid">
+              <span class="discipline-row__index mono" aria-hidden="true">04</span>
+              <h3 class="discipline-row__title">Arquitectura y Automatización</h3>
+              <p class="discipline-row__desc body-copy">
+                Infraestructura digital silenciosa: integraciones, flujos inteligentes y herramientas a medida sin fricción visible.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLIEGO 04 — SEÑAL -->
+    <section
+      class="spread spread--paper spread--senal"
+      id="senal"
+      data-spread="04"
+      data-title="SEÑAL"
+      data-theme="light"
+      aria-labelledby="senal-title"
+    >
+      <div class="senal-split">
+        <figure class="senal-plate plate-figure">
+          <div class="senal-plate__frame">
+            <img
+              src="assets/signal-optics.jpg"
+              alt="Primer plano de un ojo humano en blanco y negro refractado a través de cristal estriado vertical sobre fondo negro"
+              width="864"
+              height="1152"
+              loading="lazy"
+              decoding="async"
+              class="plate-img plate-img--dark-ground"
+            >
+          </div>
+          <figcaption class="plate-caption plate-caption--dark mono">FIG. 02 — EXTENSIÓN ÓPTICA</figcaption>
+        </figure>
+
+        <div class="senal-content">
+          <div class="senal-content__inner">
+            <p class="folio mono" data-reveal>04 — SEÑAL</p>
+            <h2 class="spread-title senal-title" id="senal-title" data-reveal>
+              Menos ruido.<br>Más voltaje.
+            </h2>
+
+            <ol class="principles-list">
+              <li class="principle-item" data-reveal>
+                <h3 class="principle-item__label mono">I. CLARIDAD RADICAL</h3>
+                <p class="body-copy">
+                  Suprimimos todo elemento que no altere la percepción ni sirva a la intención.
+                </p>
+              </li>
+
+              <li class="principle-item" data-reveal>
+                <h3 class="principle-item__label mono">II. VELOCIDAD TÁCTIL</h3>
+                <p class="body-copy">
+                  Código limpio y respuesta inmediata. La latencia destruye la ilusión del medio.
+                </p>
+              </li>
+
+              <li class="principle-item" data-reveal>
+                <h3 class="principle-item__label mono">III. PERMANENCIA</h3>
+                <p class="body-copy">
+                  Diseñamos artefactos digitales que envejecen como libros clásicos, no como modas de seis meses.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLIEGO 05 — TRANSMISIÓN -->
+    <section
+      class="spread spread--ink spread--transmision"
+      id="transmision"
+      data-spread="05"
+      data-title="TRANSMISIÓN"
+      data-theme="dark"
+      aria-labelledby="transmision-title"
+    >
+      <div class="container">
+        <p class="folio mono" data-reveal>05 — TRANSMISIÓN</p>
+
+        <div class="transmision-head" data-reveal>
+          <h2 class="spread-title transmision-title" id="transmision-title">
+            Inicia una transmisión.
+          </h2>
+
+          <a class="direct-mail" href="mailto:contacto@emeem.ai">
+            contacto@emeem.ai
+          </a>
+        </div>
+
+        <div class="grid transmision-body">
+          <div class="transmision-note" data-reveal>
+            <p class="body-copy">
+              Trabajamos con un número reducido de marcas y proyectos por trimestre. Escribe con precisión qué necesitas construir.
+            </p>
+          </div>
+
+          <div class="transmision-form-wrap" data-reveal>
+            <form class="signal-form" id="signal-form" novalidate>
+              <div class="form-field">
+                <label class="form-label mono" for="field-name">NOMBRE O ESTUDIO</label>
+                <input
+                  class="form-input"
+                  id="field-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  aria-describedby="form-feedback"
+                >
+              </div>
+
+              <div class="form-field">
+                <label class="form-label mono" for="field-email">CORREO ELECTRÓNICO</label>
+                <input
+                  class="form-input"
+                  id="field-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="form-feedback"
+                >
+              </div>
+
+              <div class="form-field">
+                <label class="form-label mono" for="field-project">EL PROYECTO (BREVE)</label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="field-project"
+                  name="project"
+                  rows="3"
+                  required
+                  aria-describedby="form-feedback"
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="signal-submit mono">
+                  ENVIAR SEÑAL →
+                </button>
+              </div>
+
+              <div class="form-status" id="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+
+        <footer class="colophon mono" role="contentinfo">
+          <p class="colophon__left">EMEEM. © 2026</p>
+          <p class="colophon__center">EL MEDIO ES EL MENSAJE</p>
+          <p class="colophon__right">EDICIÓN DIGITAL 01 — TODOS LOS DERECHOS RESERVADOS</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="optical-lens" id="optical-lens" aria-hidden="true"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
