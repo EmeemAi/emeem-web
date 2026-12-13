@@ -15,7 +15,10 @@
       "firestore.rules",
       "firestore.indexes.json",
       ".firebaserc",
+      ".gitignore",
       "README.md",
+      ".git/**",
+      ".firebase/**",
       "**/.*",
       "**/node_modules/**"
     ],
