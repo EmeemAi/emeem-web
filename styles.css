@@ -4,14 +4,14 @@
    ========================================================================== */
 
 :root {
-  /* Radical Monochrome Palette */
-  --paper: #F5F5F3;
-  --ink: #050505;
-  --light: #FFFFFF;
-  --graphite: #5A5A57;
-  --ash: #8E8E8A;
-  --rule-light: #D8D8D4;
-  --rule-dark: #242424;
+  /* Radical Monochrome Palette — Dark-First Obsidian Default */
+  --paper: #050505;
+  --ink: #F5F5F3;
+  --light: #050505;
+  --graphite: #8E8E8A;
+  --ash: #5A5A57;
+  --rule-light: #242424;
+  --rule-dark: #D8D8D4;
 
   /* Typography */
   --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -29,15 +29,15 @@
   --ease-snap: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Photolith Polarity Inversion ([ INVERTIR ] / Key "I") */
+/* Photolith Polarity Inversion ([ INVERTIR ] / Key "I" -> Light Paper Mode) */
 html.is-inverted {
-  --paper: #050505;
-  --ink: #F5F5F3;
-  --light: #050505;
-  --graphite: #8E8E8A;
-  --ash: #5A5A57;
-  --rule-light: #242424;
-  --rule-dark: #D8D8D4;
+  --paper: #F5F5F3;
+  --ink: #050505;
+  --light: #FFFFFF;
+  --graphite: #5A5A57;
+  --ash: #8E8E8A;
+  --rule-light: #D8D8D4;
+  --rule-dark: #242424;
 }
 
 /* ==========================================================================
@@ -219,26 +219,26 @@ img {
   -webkit-user-drag: none;
 }
 
-/* hero-contact.jpg: corner ~(245,244,240) calibrated to pure #FFF -> seamless multiply */
+/* hero-contact.jpg: inverted luminous photolith over #050505 by default -> seamless screen */
 .plate-img--light-ground {
-  filter: brightness(1.06) contrast(1.08);
-  mix-blend-mode: multiply;
-}
-
-html.is-inverted .plate-img--light-ground {
   filter: brightness(1.06) contrast(1.08) invert(1);
   mix-blend-mode: screen;
 }
 
-/* signal-optics.jpg: corner ~(2,4,3) calibrated to pure #000 -> seamless screen */
+html.is-inverted .plate-img--light-ground {
+  filter: brightness(1.06) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+/* signal-optics.jpg: inverted lithograph over #F5F5F3 by default -> seamless multiply */
 .plate-img--dark-ground {
-  filter: contrast(1.05) brightness(0.98);
-  mix-blend-mode: screen;
+  filter: contrast(1.05) brightness(0.98) invert(1);
+  mix-blend-mode: multiply;
 }
 
 html.is-inverted .plate-img--dark-ground {
-  filter: contrast(1.05) brightness(0.98) invert(1);
-  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(0.98);
+  mix-blend-mode: screen;
 }
 
 .plate-caption {
@@ -792,7 +792,7 @@ html.is-inverted .plate-img--dark-ground {
   gap: 1.5rem;
   min-height: 48px;
   padding: 0.9rem 1.6rem;
-  border: 1px solid var(--rule-dark);
+  border: 1px solid var(--ash);
   color: var(--light);
   background-color: transparent;
   transition:

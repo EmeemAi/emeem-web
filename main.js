@@ -19,7 +19,7 @@
   function syncThemeColorMeta() {
     if (!themeColorMeta) return;
     const isInverted = root.classList.contains('is-inverted');
-    themeColorMeta.setAttribute('content', isInverted ? '#050505' : '#F5F5F3');
+    themeColorMeta.setAttribute('content', isInverted ? '#F5F5F3' : '#050505');
   }
 
   function togglePhotolith() {

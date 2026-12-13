@@ -19,6 +19,7 @@
       "README.md",
       ".git/**",
       ".firebase/**",
+      "prospeccion/**",
       "**/.*",
       "**/node_modules/**"
     ],
