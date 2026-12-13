@@ -1,0 +1,106 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structure for
+// the Emeem. studio marketing website ("emeem-web"):
+//
+// Collection: transmisiones
+// Document ID: auto-generated Firestore ID (or client-generated ID <= 128 chars)
+// Access Pattern:
+//   - Public unauthenticated visitors may ONLY create new contact
+//     submission documents via the "Transmisión" form.
+//   - Documents contain lead PII (name, email, project brief) and are
+//     strictly write-only from clients; read, update, and delete are
+//     denied for all clients. The studio owner reviews submissions
+//     privately via the Firebase Console or trusted Admin SDK.
+// Fields (all required; no extraneous fields permitted):
+//   - name: string (required, raw & trimmed length 1..120) - Contact or studio name
+//   - email: string (required, length 5..180, valid email format) - Contact email
+//   - project: string (required, raw length 3..2000, trimmed length >= 3) - Project brief
+//   - source: string (required, constant 'emeem-web') - Submission origin identifier
+//   - createdAt: timestamp (required, strictly equal to request.time / serverTimestamp())
+//
+// All other collections and subcollections are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate that all required fields exist on the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains ONLY allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate a string's raw bounds (anti-DoS) and non-empty trimmed length
+    function isValidTrimmedString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen &&
+        val.trim().size() >= minLen &&
+        val.trim().size() <= maxLen;
+    }
+
+    // Validate email format and length bounds (no whitespace allowed)
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 180 &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // Enforce server-generated timestamp (blocks client-forged dates)
+    function isServerTimestamp(ts) {
+      return ts is timestamp && ts == request.time;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidTransmission(data) {
+      let allowedFields = ['name', 'email', 'project', 'source', 'createdAt'];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+        hasRequiredFields(allowedFields) &&
+        isValidTrimmedString(data.name, 1, 120) &&
+        isValidEmail(data.email) &&
+        isValidTrimmedString(data.project, 3, 2000) &&
+        data.source is string &&
+        data.source == 'emeem-web' &&
+        isServerTimestamp(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public "Transmisión" contact form submissions (write-only for clients)
+    match /transmisiones/{transmissionId} {
+      // Allow public visitors to create a strictly validated transmission
+      allow create: if transmissionId.size() >= 1 &&
+        transmissionId.size() <= 128 &&
+        isValidTransmission(request.resource.data);
+
+      // Lead PII is strictly private: never readable, modifiable, or deletable by clients
+      allow read, update, delete: if false;
+    }
+
+    // Explicit catch-all default deny for all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

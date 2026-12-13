@@ -246,10 +246,69 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Transmission Form — Minimalist Validation & Mailto Fallback
+     6. WhatsApp Direct Link (Ready for Number Registration)
      ------------------------------------------------------------------------ */
+  const whatsappLink = document.getElementById('whatsapp-link');
+  const whatsappStatus = document.getElementById('whatsapp-status');
+
+  if (whatsappLink) {
+    const rawNumber = (whatsappLink.dataset.whatsappNumber || '').replace(/\D+/g, '');
+    const defaultMsg =
+      whatsappLink.dataset.whatsappMessage || 'Hola Emeem, quiero consultar por un proyecto web.';
+
+    if (rawNumber) {
+      whatsappLink.href = `https://wa.me/${rawNumber}?text=${encodeURIComponent(defaultMsg)}`;
+      whatsappLink.target = '_blank';
+    } else {
+      whatsappLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        if (whatsappStatus) {
+          whatsappStatus.textContent =
+            'LÍNEA DE WHATSAPP EN REGISTRO. USA EL FORMULARIO O ESCRIBE A CONTACTO@EMEEM.AI.';
+          whatsappStatus.hidden = false;
+        }
+        const firstField = document.getElementById('field-name');
+        if (firstField) firstField.focus();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Transmission Form — Cloud Firestore Persistence + Mailto Fallback
+     ------------------------------------------------------------------------ */
+  const FIREBASE_CONFIG = {
+    projectId: 'emeem-web',
+    appId: '1:314048845534:web:36311c3049fa22cb9f944f',
+    storageBucket: 'emeem-web.firebasestorage.app',
+    apiKey: 'AIzaSyDnSDTroEndEeTVbj3YsLqAk_XQciV-y60',
+    authDomain: 'emeem-web.firebaseapp.com',
+    messagingSenderId: '314048845534',
+  };
+
+  let firestoreClientPromise = null;
+
+  function loadFirestoreClient() {
+    if (!firestoreClientPromise) {
+      firestoreClientPromise = Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'),
+      ]).then(([appMod, fsMod]) => {
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        const db = fsMod.getFirestore(app);
+        return {
+          db,
+          collection: fsMod.collection,
+          addDoc: fsMod.addDoc,
+          serverTimestamp: fsMod.serverTimestamp,
+        };
+      });
+    }
+    return firestoreClientPromise;
+  }
+
   const signalForm = document.getElementById('signal-form');
   const formFeedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('signal-submit');
 
   if (signalForm && formFeedback) {
     const nameInput = document.getElementById('field-name');
@@ -263,7 +322,7 @@
       });
     });
 
-    signalForm.addEventListener('submit', (event) => {
+    signalForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const nameVal = nameInput ? nameInput.value.trim() : '';
@@ -273,17 +332,17 @@
 
       let firstInvalid = null;
 
-      if (!nameVal && nameInput) {
+      if ((!nameVal || nameVal.length > 120) && nameInput) {
         nameInput.setAttribute('aria-invalid', 'true');
         firstInvalid = firstInvalid || nameInput;
       }
 
-      if ((!emailVal || !emailPattern.test(emailVal)) && emailInput) {
+      if ((!emailVal || emailVal.length > 180 || !emailPattern.test(emailVal)) && emailInput) {
         emailInput.setAttribute('aria-invalid', 'true');
         firstInvalid = firstInvalid || emailInput;
       }
 
-      if (!projectVal && projectInput) {
+      if ((!projectVal || projectVal.length < 3 || projectVal.length > 2000) && projectInput) {
         projectInput.setAttribute('aria-invalid', 'true');
         firstInvalid = firstInvalid || projectInput;
       }
@@ -293,7 +352,8 @@
       if (firstInvalid) {
         const errorLine = document.createElement('p');
         errorLine.className = 'form-status__msg mono';
-        errorLine.textContent = 'COMPLETA LOS TRES CAMPOS CON UN CORREO VÁLIDO PARA TRANSMITIR.';
+        errorLine.textContent =
+          'COMPLETA LOS TRES CAMPOS CON UN CORREO VÁLIDO (MÍN. 3 CARACTERES EN EL PROYECTO).';
         formFeedback.appendChild(errorLine);
         formFeedback.hidden = false;
         firstInvalid.focus();
@@ -306,20 +366,51 @@
       );
       const mailtoHref = `mailto:contacto@emeem.ai?subject=${subject}&body=${body}`;
 
-      const confirmLine = document.createElement('p');
-      confirmLine.className = 'form-status__msg mono';
-      confirmLine.textContent = 'SEÑAL RECIBIDA. RESPONDEREMOS EN MENOS DE 48 HORAS.';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.textContent = 'TRANSMITIENDO...';
+      }
 
-      const mailtoLink = document.createElement('a');
-      mailtoLink.className = 'form-status__mailto mono';
-      mailtoLink.href = mailtoHref;
-      mailtoLink.textContent = 'ABRIR EN CORREO ↗';
+      try {
+        const { db, collection, addDoc, serverTimestamp } = await loadFirestoreClient();
+        await addDoc(collection(db, 'transmisiones'), {
+          name: nameVal,
+          email: emailVal,
+          project: projectVal,
+          source: 'emeem-web',
+          createdAt: serverTimestamp(),
+        });
 
-      formFeedback.appendChild(confirmLine);
-      formFeedback.appendChild(mailtoLink);
-      formFeedback.hidden = false;
+        const confirmLine = document.createElement('p');
+        confirmLine.className = 'form-status__msg mono';
+        confirmLine.textContent = 'SEÑAL RECIBIDA. RESPONDEREMOS EN MENOS DE 48 HORAS.';
+        formFeedback.appendChild(confirmLine);
+        formFeedback.hidden = false;
 
-      signalForm.reset();
+        signalForm.reset();
+      } catch (_error) {
+        firestoreClientPromise = null;
+        const fallbackLine = document.createElement('p');
+        fallbackLine.className = 'form-status__msg mono';
+        fallbackLine.textContent =
+          'NO SE PUDO CONECTAR CON EL SERVIDOR. PUEDES ENVIAR TU MENSAJE DIRECTAMENTE POR CORREO:';
+
+        const mailtoLink = document.createElement('a');
+        mailtoLink.className = 'form-status__mailto mono';
+        mailtoLink.href = mailtoHref;
+        mailtoLink.textContent = 'ABRIR EN CORREO ↗';
+
+        formFeedback.appendChild(fallbackLine);
+        formFeedback.appendChild(mailtoLink);
+        formFeedback.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.textContent = 'ENVIAR SEÑAL →';
+        }
+      }
     });
   }
 })();

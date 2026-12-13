@@ -284,6 +284,21 @@
             <p class="body-copy">
               Trabajamos con un número reducido de marcas y proyectos por trimestre. Escribe con precisión qué necesitas construir.
             </p>
+
+            <div class="transmision-direct">
+              <a
+                class="whatsapp-link mono"
+                id="whatsapp-link"
+                href="#transmision"
+                data-whatsapp-number=""
+                data-whatsapp-message="Hola Emeem, quiero consultar por un proyecto web."
+                rel="noopener noreferrer"
+              >
+                <span>WHATSAPP DIRECTO</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <p class="whatsapp-status mono" id="whatsapp-status" role="status" aria-live="polite" hidden></p>
+            </div>
           </div>
 
           <div class="transmision-form-wrap" data-reveal>
@@ -295,6 +310,7 @@
                   id="field-name"
                   name="name"
                   type="text"
+                  maxlength="120"
                   autocomplete="name"
                   required
                   aria-describedby="form-feedback"
@@ -308,6 +324,7 @@
                   id="field-email"
                   name="email"
                   type="email"
+                  maxlength="180"
                   autocomplete="email"
                   required
                   aria-describedby="form-feedback"
@@ -321,13 +338,14 @@
                   id="field-project"
                   name="project"
                   rows="3"
+                  maxlength="2000"
                   required
                   aria-describedby="form-feedback"
                 ></textarea>
               </div>
 
               <div class="form-actions">
-                <button type="submit" class="signal-submit mono">
+                <button type="submit" class="signal-submit mono" id="signal-submit">
                   ENVIAR SEÑAL →
                 </button>
               </div>
@@ -348,6 +366,6 @@
 
   <div class="optical-lens" id="optical-lens" aria-hidden="true"></div>
 
-  <script src="main.js" defer></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
