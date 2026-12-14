@@ -372,25 +372,64 @@
         submitBtn.textContent = 'TRANSMITIENDO...';
       }
 
-      try {
-        const { db, collection, addDoc, serverTimestamp } = await loadFirestoreClient();
-        await addDoc(collection(db, 'transmisiones'), {
-          name: nameVal,
-          email: emailVal,
-          project: projectVal,
-          source: 'emeem-web',
-          createdAt: serverTimestamp(),
+      const saveToFirestore = loadFirestoreClient()
+        .then(({ db, collection, addDoc, serverTimestamp }) =>
+          addDoc(collection(db, 'transmisiones'), {
+            name: nameVal,
+            email: emailVal,
+            project: projectVal,
+            source: 'emeem-web',
+            createdAt: serverTimestamp(),
+          })
+        )
+        .catch((err) => {
+          firestoreClientPromise = null;
+          throw err;
         });
 
-        const confirmLine = document.createElement('p');
-        confirmLine.className = 'form-status__msg mono';
-        confirmLine.textContent = 'SEÑAL RECIBIDA. RESPONDEREMOS EN MENOS DE 48 HORAS.';
-        formFeedback.appendChild(confirmLine);
-        formFeedback.hidden = false;
+      const sendEmailNotification = fetch(
+        'https://formsubmit.co/ajax/emeem.ai.lab@gmail.com',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: nameVal,
+            email: emailVal,
+            project: projectVal,
+            _replyto: emailVal,
+            _subject: `Nueva transmisión en Emeem — ${nameVal}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        }
+      ).then((response) => {
+        if (!response.ok) {
+          throw new Error(`Email notification failed: ${response.status}`);
+        }
+        return response.json();
+      });
 
-        signalForm.reset();
+      try {
+        const [firestoreResult, emailResult] = await Promise.allSettled([
+          saveToFirestore,
+          sendEmailNotification,
+        ]);
+
+        if (firestoreResult.status === 'fulfilled' || emailResult.status === 'fulfilled') {
+          const confirmLine = document.createElement('p');
+          confirmLine.className = 'form-status__msg mono';
+          confirmLine.textContent = 'SEÑAL RECIBIDA. RESPONDEREMOS EN MENOS DE 48 HORAS.';
+          formFeedback.appendChild(confirmLine);
+          formFeedback.hidden = false;
+
+          signalForm.reset();
+        } else {
+          throw new Error('Both Firestore and email notification failed');
+        }
       } catch (_error) {
-        firestoreClientPromise = null;
         const fallbackLine = document.createElement('p');
         fallbackLine.className = 'form-status__msg mono';
         fallbackLine.textContent =
