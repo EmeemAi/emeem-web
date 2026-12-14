@@ -387,29 +387,29 @@
           throw err;
         });
 
-      const sendEmailNotification = fetch(
-        'https://formsubmit.co/ajax/emeem.ai.lab@gmail.com',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: nameVal,
-            email: emailVal,
-            project: projectVal,
-            _replyto: emailVal,
-            _subject: `Nueva transmisión en Emeem — ${nameVal}`,
-            _template: 'table',
-            _captcha: 'false',
-          }),
-        }
-      ).then((response) => {
+      const APPS_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbw1Zzysd0o-WbIp_MTFOqu5FVPeTthLboQNnxVs_DgYDfrnuCl5xM76ubfJiKwPK91q/exec';
+
+      const sendEmailNotification = fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          name: nameVal,
+          email: emailVal,
+          project: projectVal,
+        }),
+      }).then(async (response) => {
         if (!response.ok) {
-          throw new Error(`Email notification failed: ${response.status}`);
+          throw new Error(`Apps Script HTTP ${response.status}`);
         }
-        return response.json();
+        const data = await response.json();
+        if (!data || data.ok !== true) {
+          throw new Error((data && data.error) || 'Apps Script rejected submission');
+        }
+        return data;
       });
 
       try {
