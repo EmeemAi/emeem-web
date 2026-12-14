@@ -264,7 +264,7 @@
         event.preventDefault();
         if (whatsappStatus) {
           whatsappStatus.textContent =
-            'LÍNEA DE WHATSAPP EN REGISTRO. USA EL FORMULARIO O ESCRIBE A CONTACTO@EMEEM.AI.';
+            'LÍNEA DE WHATSAPP EN REGISTRO. USA EL FORMULARIO O ESCRIBE A EMEEM.AI.LAB@GMAIL.COM.';
           whatsappStatus.hidden = false;
         }
         const firstField = document.getElementById('field-name');
@@ -364,7 +364,7 @@
       const body = encodeURIComponent(
         `Nombre o estudio: ${nameVal}\nCorreo: ${emailVal}\n\nProyecto:\n${projectVal}`
       );
-      const mailtoHref = `mailto:contacto@emeem.ai?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:emeem.ai.lab@gmail.com?subject=${subject}&body=${body}`;
 
       if (submitBtn) {
         submitBtn.disabled = true;
